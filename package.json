@@ -1,0 +1,11 @@
+{
+  "name": "toeic-study-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TOEIC L&R Part 5 & business vocabulary mini drill PWA",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-questions.mjs",
+    "serve": "python -m http.server 8080"
+  }
+}

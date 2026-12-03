@@ -1,0 +1,148 @@
+// TOEIC 鉄板ルール（ミニまとめ）— 通勤中の見返し用カード
+export const RULE_CARDS = [
+  {
+    id: "pos-place",
+    group: "品詞",
+    title: "品詞の配置ルール（空欄の前後だけ見る）",
+    table: {
+      head: ["空欄の位置", "入る品詞"],
+      rows: [
+        ["a / the / 所有格 ＋ ＿ ＋ 名詞", "形容詞"],
+        ["a / the / 所有格 ＋ ＿（＋前置詞）", "名詞"],
+        ["形容詞 ＋ ＿", "名詞"],
+        ["前置詞 ＋ ＿（＋目的語なし）", "名詞 / 動名詞"],
+        ["be ＋ ＿ ＋ 過去分詞", "副詞"],
+        ["完成した文 ＋ ＿", "副詞"],
+        ["＿ ＋ 形容詞 / 副詞", "副詞"],
+        ["to / 助動詞 ＋ ＿", "動詞の原形"],
+        ["be ＋ ＿（補語）", "形容詞（主語＝状態）"],
+      ],
+    },
+  },
+  {
+    id: "suffix",
+    group: "品詞",
+    title: "語尾で品詞を見抜く",
+    table: {
+      head: ["品詞", "代表的な語尾"],
+      rows: [
+        ["名詞", "-tion / -sion / -ment / -ness / -ity / -ance / -ence / -er / -ist"],
+        ["形容詞", "-ful / -ous / -ive / -able / -ible / -al / -ic / -ent / -ant"],
+        ["副詞", "-ly（※ friendly / costly / timely は形容詞）"],
+        ["動詞", "-ize / -ify / -en / -ate"],
+      ],
+    },
+  },
+  {
+    id: "prep-conj",
+    group: "前置詞・接続詞",
+    title: "前置詞 vs 接続詞 の鉄板ペア",
+    lead: "空欄の後ろに 主語＋動詞（SV）があれば接続詞、名詞だけなら前置詞。",
+    table: {
+      head: ["意味", "前置詞（＋名詞）", "接続詞（＋SV）"],
+      rows: [
+        ["～にもかかわらず", "Despite / In spite of / Notwithstanding", "Although / Though / Even though"],
+        ["～なので", "Because of / Due to / Owing to", "Because / Since / As"],
+        ["～の間", "During / Throughout", "While"],
+        ["～までに（期限）", "By", "By the time"],
+        ["～の場合", "In case of / In the event of", "In case / If"],
+        ["～の前／後", "Before / After / Prior to", "Before / After"],
+        ["～するとすぐ", "Upon (On) -ing", "As soon as / Once"],
+        ["～を除いて", "Except (for)", "Except that"],
+      ],
+    },
+  },
+  {
+    id: "by-until",
+    group: "前置詞・接続詞",
+    title: "by と until の使い分け",
+    items: [
+      ["by ＝ 期限（～までに1回完了）", "submit the report by Friday"],
+      ["until ＝ 継続（～までずっと）", "remain open until 9 P.M."],
+      ["継続の動詞: stay / remain / wait / continue / be closed", "→ until"],
+      ["完了の動詞: submit / finish / complete / return", "→ by"],
+    ],
+  },
+  {
+    id: "conj-adv",
+    group: "前置詞・接続詞",
+    title: "接続副詞は文と文をつなげない",
+    items: [
+      ["however / therefore / moreover / nevertheless / otherwise", "副詞なので単独でSVとSVを結べない"],
+      ["正: Sales rose; however, profits fell.", "（; や . で区切る）"],
+      ["相関接続詞: both A and B / either A or B / neither A nor B / not only A but (also) B", "ペアを見つけたら即答"],
+    ],
+  },
+  {
+    id: "pronoun",
+    group: "代名詞",
+    title: "代名詞の格（空欄の後ろを見る）",
+    table: {
+      head: ["位置", "格", "例"],
+      rows: [
+        ["＿ ＋ 動詞", "主格", "I / we / he / she / they"],
+        ["＿ ＋ 名詞", "所有格", "my / our / his / her / their"],
+        ["動詞・前置詞 ＋ ＿", "目的格", "me / us / him / her / them"],
+        ["単独で「～のもの」", "所有代名詞", "mine / ours / his / hers / theirs"],
+        ["完成文＋＿ / by ＋ ＿", "再帰代名詞", "myself / himself / themselves"],
+      ],
+    },
+  },
+  {
+    id: "verb-form",
+    group: "動詞の形",
+    title: "動詞の形 3ステップ",
+    items: [
+      ["① 主語の数に一致（Each / Every / -one は単数）", "Each of the staff receives ..."],
+      ["② 能動 or 受動（後ろに目的語がなければ受動態を疑う）", "The shipment was delivered."],
+      ["③ 時制のキーワード", "since / for → 現在完了、yesterday / ago → 過去、next / by the time → 未来"],
+      ["suggest / request / require that S ＋ 原形", "that the meeting be postponed"],
+      ["to不定詞をとる動詞: decide / plan / hope / agree / expect", "-ing をとる動詞: enjoy / consider / avoid / finish / look forward to"],
+    ],
+  },
+  {
+    id: "relative",
+    group: "関係詞・比較",
+    title: "関係詞は「後ろの欠け」で決める",
+    table: {
+      head: ["後ろの形", "答え"],
+      rows: [
+        ["主語が欠けている（＿＋動詞）", "who（人）／ which（モノ）／ that"],
+        ["目的語が欠けている", "whom / which / that（省略可）"],
+        ["＿ ＋ 無冠詞の名詞（所有）", "whose"],
+        ["完全な文 ＋ 場所の先行詞", "where"],
+        ["完全な文 ＋ 時の先行詞", "when"],
+        ["先行詞なし・「～すること/もの」", "what"],
+      ],
+    },
+  },
+  {
+    id: "compare",
+    group: "関係詞・比較",
+    title: "比較の即答サイン",
+    items: [
+      ["than があれば → 比較級", "lighter than / more efficient than"],
+      ["the ＋ ＿ ＋ in / of / ever → 最上級", "the largest in the city"],
+      ["as ＿ as → 原級", "as soon as possible"],
+      ["比較級の強調 → much / far / even / still（very は×）", "much higher than expected"],
+      ["The 比較級 ～, the 比較級 …", "The sooner, the better."],
+    ],
+  },
+  {
+    id: "colloc",
+    group: "ビジネス語彙",
+    title: "頻出コロケーション",
+    items: [
+      ["take effect", "（規則が）発効する"],
+      ["obtain / receive approval", "承認を得る"],
+      ["be responsible for", "～を担当している"],
+      ["be eligible for", "～の資格がある"],
+      ["be compatible with", "～と互換性がある"],
+      ["refrain from -ing", "～を控える"],
+      ["proof of purchase", "購入証明"],
+      ["fully booked", "予約で満杯"],
+      ["until further notice", "追って通知があるまで"],
+      ["expenses are reimbursed", "経費が払い戻される"],
+    ],
+  },
+];
